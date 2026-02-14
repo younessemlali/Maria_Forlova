@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Для Марии 💐</title>
+    
+    <style>
+        /* === RESET & BASE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0f0f1e;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #16213e;
+            --accent: #e94560;
+            --accent-soft: #ff6b9d;
+            --text-primary: #f1f1f1;
+            --text-secondary: #a0a0a0;
+            --border: #2d2d44;
+            --success: #4ecca3;
+            --warning: #ffa41b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding-bottom: 80px;
+            overflow-x: hidden;
+        }
+
+        /* === WELCOME SCREEN === */
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #16213e 0%, #0f0f1e 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+            opacity: 1;
+            transition: opacity 0.6s ease;
+        }
+
+        .welcome-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .welcome-emoji {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-screen h1 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent-soft);
+        }
+
+        .welcome-screen p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            max-width: 400px;
+            margin-bottom: 2rem;
+        }
+
+        .btn-continue {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.3);
+        }
+
+        .btn-continue:active {
+            transform: scale(0.95);
+        }
+
+        /* === HEADER === */
+        .header {
+            padding: 1.5rem;
+            text-align: center;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .header .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* === MAIN CONTENT === */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === CARDS === */
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-soft);
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        /* === BUTTONS === */
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            width: auto;
+            display: inline-block;
+        }
+
+        /* === WARM WORDS === */
+        .warm-words {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-soft) 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .warm-words p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: white;
+            font-weight: 500;
+        }
+
+        .warm-words-buttons {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        /* === FORMS === */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            margin: 0.5rem 0;
+        }
+
+        .mood-display {
+            text-align: center;
+            font-size: 2rem;
+            margin: 0.5rem 0;
+        }
+
+        /* === LISTS === */
+        .list-item {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        .list-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .list-item small {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .btn-delete {
+            background: transparent;
+            border: none;
+            color: var(--accent);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.2rem 0.5rem;
+        }
+
+        /* === PHOTO GRID === */
+        .photo-upload {
+            margin-bottom: 1.5rem;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .photo-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid var(--border);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-delete {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(233, 69, 96, 0.9);
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* === PHOTO VIEWER === */
+        .photo-viewer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 2rem;
+        }
+
+        .photo-viewer.active {
+            display: flex;
+        }
+
+        .photo-viewer img {
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 8px;
+        }
+
+        .photo-viewer-caption {
+            margin-top: 1rem;
+            color: var(--text-primary);
+            text-align: center;
+        }
+
+        .photo-viewer-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* === NAVIGATION === */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 0.5rem 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 0.5rem 0.2rem;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            background: transparent;
+        }
+
+        .nav-item.active {
+            color: var(--accent);
+        }
+
+        .nav-item .icon {
+            font-size: 1.3rem;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        /* === PRIVACY NOTE === */
+        .privacy-note {
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--success);
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 2rem;
+        }
+
+        /* === UTILITIES === */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-1 { margin-top: 1rem; }
+        .mb-1 { margin-bottom: 1rem; }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .fade-enter {
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 380px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .warm-words p {
+                font-size: 1.05rem;
+            }
+
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-item {
+                font-size: 0.65rem;
+                padding: 0.5rem 0.1rem;
+            }
+
+            .nav-item .icon {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* === INPUT FILE CUSTOM === */
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            background: var(--accent);
+            color: white;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .file-input-label:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WELCOME SCREEN -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-emoji">💐</div>
+        <h1>С днём святого Валентина, Мария!</h1>
+        <p>Я создал это маленькое приложение для тебя. Здесь ты найдёшь поддержку, вдохновение и место для твоих мыслей. Всё хранится только у тебя на телефоне.</p>
+        <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">Ты не одна. Я рядом. 🌸</p>
+        <button class="btn-continue" onclick="closeWelcome()">Открыть</button>
+    </div>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Для Марии 🌸</h1>
+        <p class="subtitle">Твоё личное пространство</p>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        
+        <!-- SECTION: TODAY -->
+        <div class="section active" id="sectionToday">
+            <div class="warm-words" id="warmWordsCard">
+                <p id="warmWordsText">Загрузка...</p>
+            </div>
+            <div class="warm-words-buttons">
+                <button class="btn btn-secondary" onclick="changeWarmWords()">Ещё 🔄</button>
+                <button class="btn" onclick="shareToWhatsApp('warmWords')">Отправить в WhatsApp 💬</button>
+            </div>
+
+            <div class="card">
+                <h2>Как ты сегодня? 💭</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Расскажи, если хочешь...</p>
+            </div>
+        </div>
+
+        <!-- SECTION: WORK/FLOWERS -->
+        <div class="section" id="sectionWork">
+            <div class="card">
+                <h2>Как прошёл день? 🌹</h2>
+                
+                <div class="form-group">
+                    <label>Настроение (1-5)</label>
+                    <input type="range" min="1" max="5" value="3" id="moodInput" oninput="updateMoodDisplay()">
+                    <div class="mood-display" id="moodDisplay">😐</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Что было сложным?</label>
+                    <textarea id="difficultInput" placeholder="Если хочешь поделиться..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Что получилось?</label>
+                    <textarea id="successInput" placeholder="Даже маленькие победы важны..."></textarea>
+                </div>
+
+                <button class="btn" onclick="saveWorkEntry()">Сохранить 💾</button>
+            </div>
+
+            <div class="card">
+                <h2>История</h2>
+                <div id="workHistory"></div>
+            </div>
+
+            <div class="card">
+                <h2>Совет дня ✨</h2>
+                <p id="dailyTip" style="line-height: 1.6;"></p>
+                <button class="btn btn-secondary mt-1" onclick="changeDailyTip()">Другой совет</button>
+            </div>
+        </div>
+
+        <!-- SECTION: TRAVEL -->
+        <div class="section" id="sectionTravel">
+            <div class="card">
+                <h2>Куда хочешь поехать? ✈️</h2>
+                
+                <div class="form-group">
+                    <input type="text" id="destinationInput" placeholder="Название места...">
+                    <button class="btn mt-1" onclick="addDestination()">Добавить в wish-лист</button>
+                </div>
+
+                <h3>Твой wish-лист</h3>
+                <div id="destinationList"></div>
+                
+                <button class="btn btn-secondary mt-1" onclick="shareToWhatsApp('wishlist')">Отправить wish-лист в WhatsApp</button>
+            </div>
+
+            <div class="card">
+                <h2>Идея путешествия недели 🗺️</h2>
+                <h3 id="travelIdeaTitle"></h3>
+                <p id="travelIdeaDescription" style="line-height: 1.6; margin-top: 0.5rem;"></p>
+                <button class="btn btn-secondary mt-1" onclick="changeTravelIdea()">Другая идея</button>
+            </div>
+        </div>
+
+        <!-- SECTION: LITERATURE -->
+        <div class="section" id="sectionLiterature">
+            <div class="card">
+                <h2>Цитата дня 📖</h2>
+                <p id="quoteText" style="font-style: italic; line-height: 1.7; font-size: 1.05rem;"></p>
+                <p id="quoteAuthor" style="text-align: right; color: var(--text-secondary); margin-top: 0.8rem;"></p>
+                <button class="btn btn-secondary mt-1" onclick="changeQuote()">Другая цитата</button>
+                <button class="btn mt-1" onclick="shareToWhatsApp('quote')">Поделиться</button>
+            </div>
+
+            <div class="card">
+                <h2>Что почитать? 📚</h2>
+                <div id="bookRecommendations"></div>
+            </div>
+
+            <div class="card">
+                <h2>Мой список для чтения ✨</h2>
+                <div class="form-group">
+                    <input type="text" id="bookInput" placeholder="Название книги...">
+                    <button class="btn mt-1" onclick="addBook()">Добавить</button>
+                </div>
+                <div id="myBookList"></div>
+            </div>
+        </div>
+
+        <!-- SECTION: FOR YOU -->
+        <div class="section" id="sectionForYou">
+            <div class="card" style="background: linear-gradient(135deg, var(--bg-card) 0%, #1a1a3e 100%); border: 2px solid var(--accent-soft);">
+                <h2 style="text-align: center; color: var(--accent-soft); margin-bottom: 2rem;">Маша 💐</h2>
+                
+                <div style="line-height: 1.8; font-size: 1.05rem;">
+                    <p style="margin-bottom: 1.5rem;">Я хочу, чтобы ты знала одну вещь. Я очень горжусь тобой.</p>
+                    
+                    <p style="margin-bottom: 1.5rem;">С тех пор как я тебя знаю, ты сильно изменилась и стала намного сильнее.</p>
+                    
+                    <p style="margin-bottom: 1.5rem;">Ты пережила войну, ты уехала из Луганска и смогла обосноваться в Ростове-на-Дону.</p>
+                    
+                    <p style="margin-bottom: 1.5rem;">Ты поменяла работу, ты начала заново, ты не сдалась. Ты переехала одна, взяла на себя ответственность и даже смогла восстановить и навести порядок в тату-салоне.</p>
+                    
+                    <p style="margin-bottom: 1.5rem;">Ты увидела другие страны и расширила свой мир.</p>
+                    
+                    <p style="margin-bottom: 1.5rem;">И самое главное — ты сделала это сама. У тебя много силы и характера. Ты очень смелая и очень настоящая.</p>
+                    
+                    <p style="text-align: center; font-size: 1.2rem; color: var(--accent-soft); margin-top: 2rem; font-weight: 600;">Я рядом и я верю в тебя. 🌸</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Небольшое напоминание 💭</h2>
+                <div style="line-height: 1.7;">
+                    <p style="margin-bottom: 1rem;">Ты не одна в этом пути. Даже когда трудно, даже когда кажется, что всё против тебя — помни, что ты уже преодолела невероятные вещи.</p>
+                    <p style="margin-bottom: 1rem;">Война, переезд, новая жизнь в другом городе, работа, которую ты не выбирала, но справляешься с ней... Это требует огромной силы.</p>
+                    <p style="margin-bottom: 1rem;">Твои мечты о путешествиях, о лучшей жизни — они не глупые. Они реальные. И ты заслуживаешь их всех.</p>
+                    <p style="text-align: center; color: var(--accent-soft); margin-top: 1.5rem; font-weight: 500;">Продолжай идти. Продолжай мечтать. Ты на правильном пути. ✨</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: PHOTOS -->
+        <div class="section" id="sectionPhotos">
+            <div class="card">
+                <h2>Фотоальбом 📸</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Здесь ты можешь сохранить особенные моменты: путешествия, всё что хочешь. Только для тебя. 🌸</p>
+                
+                <div class="photo-upload">
+                    <div class="file-input-wrapper">
+                        <input type="file" id="photoInput" accept="image/*" multiple onchange="handlePhotoUpload(event)">
+                        <label for="photoInput" class="file-input-label">Добавить фото 📷</label>
+                    </div>
+                </div>
+
+                <div class="photo-grid" id="photoGrid"></div>
+
+                <div class="privacy-note mt-1">
+                    🔒 Все фотографии хранятся только на твоём телефоне. Они никогда не отправляются на сервер.
+                </div>
+            </div>
+        </div>
+
+        <!-- PRIVACY NOTE (Global) -->
+        <div class="privacy-note">
+            🔒 Данные хранятся только у тебя на телефоне. Ничего не отправляется в интернет.
+        </div>
+    </div>
+
+    <!-- PHOTO VIEWER -->
+    <div class="photo-viewer" id="photoViewer">
+        <button class="photo-viewer-close" onclick="closePhotoViewer()">×</button>
+        <img id="photoViewerImg" src="" alt="">
+        <div class="photo-viewer-caption" id="photoViewerCaption"></div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bottom-nav">
+        <button class="nav-item active" onclick="switchSection('sectionToday', 0)">
+            <span class="icon">🏠</span>
+            <span>Сегодня</span>
+        </button>
+        <button class="nav-item" onclick="switchSection('sectionWork', 1)">
+            <span class="icon">📝</span>
+            <span>Дневник</span>
+        </button>
+        <button class="nav-item" onclick="switchSection('sectionTravel', 2)">
+            <span class="icon">✈️</span>
+            <span>Мечты</span>
+        </button>
+        <button class="nav-item" onclick="switchSection('sectionLiterature', 3)">
+            <span class="icon">📖</span>
+            <span>Книги</span>
+        </button>
+        <button class="nav-item" onclick="switchSection('sectionForYou', 4)">
+            <span class="icon">💐</span>
+            <span>Для тебя</span>
+        </button>
+        <button class="nav-item" onclick="switchSection('sectionPhotos', 5)">
+            <span class="icon">📸</span>
+            <span>Фото</span>
+        </button>
+    </div>
+
+    <script>
+        // ============================================
+        // DATA COLLECTIONS (Russian content)
+        // ============================================
+
+        const warmWords = [
+            "Ты справляешься лучше, чем думаешь. Каждый день ты становишься сильнее. 💪",
+            "Твоя работа важна. Ты приносишь красоту в жизнь людей через цветы. 🌸",
+            "Помни: даже самый сложный день заканчивается. Завтра будет новая возможность.",
+            "Ты не одна. Я верю в тебя и горжусь тем, как ты справляешься. 🌟",
+            "Длинные часы непросты, но ты показываешь настоящую силу характера.",
+            "Каждый букет, который ты делаешь, несёт частичку твоей души. Это прекрасно.",
+            "Трудные дни учат нас ценить хорошие моменты. Ты молодец! 🌺",
+            "Путешествия ждут тебя. А пока — ты создаёшь свой путь здесь и сейчас.",
+            "Армения была прекрасна, но впереди ещё столько мест! Мир огромен. 🗺️",
+            "Твоя улыбка стоит всех усилий. Не забывай улыбаться себе в зеркало. 😊",
+            "Работа с 9 до 21 — это серьёзно. Ты настоящий боец! 💐",
+            "Цветы увядают, но твоя доброта остаётся навсегда.",
+            "Сегодня может быть трудно, но ты уже прошла столько! Ты справишься.",
+            "Думаю о тебе и надеюсь, что день проходит хорошо. 🌈",
+            "Ты заслуживаешь отдыха, путешествий и всех своих мечтаний.",
+            "Каждый цветок, который проходит через твои руки, становится особенным.",
+            "Новая работа — это всегда вызов. Но ты учишься каждый день! 🌱",
+            "Помни про Сочи, Армению... и про все места, где ты ещё будешь!",
+            "Твоя сила не в том, что всегда легко, а в том, что ты не сдаёшься.",
+            "Литература ждёт тебя вечером, как старый друг. Хорошая книга лечит душу. 📚",
+            "Ты делаешь мир красивее просто тем, что в нём есть. 🌸",
+            "Трудный день — это просто день. Завтра будет другой.",
+            "Я рядом, даже когда далеко. Ты важна. 💫",
+            "Флористика — это искусство. Ты художник, который работает с живой красотой.",
+            "Помни: отдых так же важен, как и работа. Береги себя!",
+            "Ты можешь гордиться собой. Ты справляешься с трудностями достойно.",
+            "Мир полон возможностей. И многие из них ждут именно тебя. 🌍",
+            "Даже в самые серые дни ты остаёшься яркой. Не забывай об этом.",
+            "Твои руки создают красоту. Это удивительный дар.",
+            "Сложные времена проходят. Хорошие воспоминания остаются навсегда.",
+            "Ты заслуживаешь всех тех путешествий, о которых мечтаешь. ✈️",
+            "Каждый день — это маленький шаг к чему-то большему.",
+            "Работа учит тебя новым навыкам. Скоро будет легче!",
+            "Помни: даже великие путешественники начинали с первого шага.",
+            "Ты сильнее, чем многие трудности, с которыми сталкиваешься.",
+            "Цветы не судят. Они просто дарят красоту. Как и ты. 🌺",
+            "Литература — это окно в другие миры. Не забывай читать!",
+            "Ты не просто работаешь. Ты растёшь, учишься, развиваешься.",
+            "Сложный график — это временно. Твои мечты — это навсегда.",
+            "Я верю, что всё у тебя получится. Продолжай идти вперёд! 🌟",
+            "Каждая роза, которую ты упаковываешь, может стать началом чьей-то истории любви.",
+            "Ты приносишь радость людям через своё дело. Это бесценно.",
+            "Помни про свои мечты, даже когда устала. Они того стоят.",
+            "Твоя доброта — твоя суперсила. Не теряй её. 💖",
+            "Мир путешествий ждёт тебя. Но сейчас — ты на своём важном пути.",
+            "Ты делаешь больше, чем думаешь. Каждый день имеет значение.",
+            "Сложности делают нас сильнее. Ты уже сильная. 💪",
+            "Не забывай о себе среди всех дел. Ты важна.",
+            "Цветы живут недолго, но память о красоте остаётся.",
+            "Ты заслуживаешь счастья, отдыха и всех прекрасных моментов. 🌸"
+        ];
+
+        const dailyTips = [
+            "Начинай утро с маленькой радости: любимая музыка, хороший кофе, несколько минут для себя.",
+            "Помни: ты не обязана всё успевать. Главное — то, что для тебя важно.",
+            "Трудный день? Разбей его на маленькие шаги. Один шаг за раз.",
+            "Ты заслуживаешь отдыха. Усталость — это не слабость, это сигнал заботиться о себе.",
+            "Каждое 'нет' другим — это 'да' самой себе. Береги свои границы.",
+            "Маленькие победы тоже важны. Ты сделала что-то сегодня? Это уже много.",
+            "Сравнивай себя только с собой вчерашней. Ты идёшь своим путём.",
+            "Плохое настроение проходит. Как и погода. Просто подожди немного.",
+            "Ты сильнее, чем думаешь. Вспомни, через что ты уже прошла.",
+            "Иногда лучший план — это просто пережить день. И это нормально.",
+            "Твоё мнение о себе важнее мнения других. Будь доброй к себе.",
+            "Не бойся просить о помощи. Это признак силы, а не слабости.",
+            "Каждый опыт учит чему-то. Даже трудный. Особенно трудный.",
+            "Ты можешь начать заново в любой момент. Даже прямо сейчас.",
+            "Дыши глубоко. Иногда это всё, что нужно сделать прямо сейчас.",
+            "Твои чувства валидны. Всегда. Не обесценивай их.",
+            "Прогресс не всегда виден сразу. Но он есть. Ты растёшь.",
+            "Сделай что-то приятное для себя сегодня. Даже самое маленькое.",
+            "Ты не обязана быть продуктивной каждый день. Отдых — тоже важная работа.",
+            "Твой путь уникален. Не торопись, не сравнивай. Просто иди.",
+            "Ошибки — это нормально. Они делают нас людьми, а не роботами.",
+            "У тебя есть право менять своё мнение, свои планы, свою жизнь.",
+            "Не всё зависит от тебя. Отпусти то, что не можешь контролировать.",
+            "Ты достойна любви и уважения. Особенно от самой себя.",
+            "Завтра — новый день. Новый шанс. Новое начало.",
+            "Твоя интуиция знает. Прислушивайся к ней чаще.",
+            "Не обязательно понимать всё сразу. Жизнь раскрывается постепенно.",
+            "Ты уже прошла через трудности, которые казались невозможными. Помни об этом.",
+            "Маленькие шаги тоже ведут к большим целям. Продолжай двигаться.",
+            "Будь терпелива к себе. Ты делаешь всё, что можешь. И это достаточно."
+        ];
+
+        const travelIdeas = [
+            {
+                title: "Армения 🏔️",
+                description: "Ты уже была там и знаешь, как это прекрасно! Горы, монастыри, невероятное гостеприимство. Можно вернуться и открыть новые места: озеро Севан, Дилижан, Татев..."
+            },
+            {
+                title: "Грузия 🍷",
+                description: "Соседка Армении, но совсем другая! Тбилиси с его старинными улочками, Батуми у моря, горы Казбеги, вино и хинкали. Легко добраться и недорого."
+            },
+            {
+                title: "Сочи ☀️",
+                description: "Ты уже знаешь Сочи! Море, горы, Красная Поляна... Всегда можно вернуться в любимые места или открыть новые маршруты."
+            },
+            {
+                title: "Санкт-Петербург 🎭",
+                description: "Культурная столица России. Эрмитаж, белые ночи, разводные мосты, Петергоф. Романтика на каждом углу."
+            },
+            {
+                title: "Казань 🕌",
+                description: "Микс культур! Кремль, мечеть Кул-Шариф, татарская кухня. Компактный и очень атмосферный город."
+            },
+            {
+                title: "Байкал 💎",
+                description: "Самое глубокое озеро в мире. Чистейшая вода, особая энергетика, остров Ольхон. Летом или зимой — всегда невероятно."
+            },
+            {
+                title: "Стамбул 🕌",
+                description: "Город на двух континентах! Босфор, Голубая мечеть, базары, турецкий кофе. История, культура, кухня — всё в одном месте."
+            },
+            {
+                title: "Прага 🏰",
+                description: "Средневековая сказка. Карлов мост, Пражский град, трдельники и уютные кафе. Компактный, красивый, доступный."
+            },
+            {
+                title: "Будапешт 🛁",
+                description: "Термальные ванны, Дунай, величественная архитектура. Очень романтичный и недорогой город."
+            },
+            {
+                title: "Венеция 🚤",
+                description: "Город на воде. Гондолы, каналы, мосты... Лучше ехать осенью или весной, когда меньше туристов."
+            },
+            {
+                title: "Флоренция 🎨",
+                description: "Сердце Возрождения. Галерея Уффици, Дуомо, тосканская кухня. Идеально для любителей искусства."
+            },
+            {
+                title: "Барселона ⚽",
+                description: "Гауди, пляжи, тапас-бары, готический квартал. Яркий и солнечный город у моря."
+            },
+            {
+                title: "Лиссабон 🚋",
+                description: "Жёлтые трамваи, азулежу (плитка), пастель де ната, фаду. Недорогой и очень атмосферный."
+            },
+            {
+                title: "Амстердам 🚲",
+                description: "Каналы, велосипеды, тюльпаны, музеи (Ван Гог, Рембрандт). Свободный и уютный город."
+            },
+            {
+                title: "Париж 🗼",
+                description: "Классика! Эйфелева башня, Лувр, круассаны, Сена... Город, который нужно увидеть хотя бы раз."
+            },
+            {
+                title: "Вена 🎼",
+                description: "Музыка, кофейни, дворцы, Шёнбрунн. Элегантность и культура в каждом здании."
+            },
+            {
+                title: "Краков 🏰",
+                description: "Средневековая площадь, Вавель, соляные шахты. Красивый, недорогой и уютный."
+            },
+            {
+                title: "Дубровник 🌊",
+                description: "\"Жемчужина Адриатики\". Старый город, крепостные стены, Игра престолов снималась здесь!"
+            },
+            {
+                title: "Рейкьявик ❄️",
+                description: "Исландия! Гейзеры, водопады, северное сияние, лагуны. Необычная природа и невероятные пейзажи."
+            },
+            {
+                title: "Таллин 🏰",
+                description: "Средневековый город совсем рядом! Старый город как из сказки, уютные кафе, доступно по деньгам."
+            },
+            {
+                title: "Прибалтика (тур) 🌲",
+                description: "Рига, Таллин, Вильнюс за одну поездку. Янтарь, архитектура, лес и море."
+            },
+            {
+                title: "Балканы (тур) 🗻",
+                description: "Сербия, Босния, Черногория за раз. Горы, монастыри, недорого и колоритно."
+            },
+            {
+                title: "Киото 🎎",
+                description: "Япония! Храмы, сады, бамбуковый лес, гейши. Культура, которую не забудешь никогда."
+            },
+            {
+                title: "Сеул 🎤",
+                description: "Современные технологии + традиции. K-pop, уличная еда, дворцы, красота круглый год."
+            },
+            {
+                title: "Бали 🌴",
+                description: "Рай на земле. Рисовые террасы, храмы, океан, йога. Место для души."
+            },
+            {
+                title: "Мальдивы 🏝️",
+                description: "Белый песок, бирюзовая вода, полный релакс. Мечта многих."
+            },
+            {
+                title: "Египет (Луксор, Каир) 🐫",
+                description: "Пирамиды, Нил, древняя история. Можно совместить с пляжным отдыхом."
+            },
+            {
+                title: "Марокко 🕌",
+                description: "Марракеш, Фес, Сахара... Краски, специи, восточная сказка."
+            },
+            {
+                title: "Перу 🏔️",
+                description: "Мачу-Пикчу! Загадка инков, горы, Куско. Приключение на всю жизнь."
+            },
+            {
+                title: "Аргентина 💃",
+                description: "Буэнос-Айрес, танго, стейки, ледники Патагонии. Яркая Латинская Америка."
+            },
+            {
+                title: "Норвегия (фьорды) 🛳️",
+                description: "Невероятные фьорды, водопады, северное сияние. Дорого, но стоит каждого рубля."
+            },
+            {
+                title: "Шотландия 🏴󐁧󐁢󐁳󐁣󐁴󐁿",
+                description: "Эдинбург, замки, виски, волынки, пейзажи как в кино. Загадочная и прекрасная."
+            }
+        ];
+
+        const quotes = [
+            {
+                text: "Жизнь — это не ожидание, когда пройдёт буря. Это умение танцевать под дождём.",
+                author: "Народная мудрость"
+            },
+            {
+                text: "Даже самый длинный путь начинается с первого шага.",
+                author: "Лао-цзы"
+            },
+            {
+                text: "Красота спасёт мир.",
+                author: "Ф.М. Достоевский"
+            },
+            {
+                text: "Счастье не в том, чтобы делать всегда, что хочешь, а в том, чтобы всегда хотеть того, что делаешь.",
+                author: "Л.Н. Толстой"
+            },
+            {
+                text: "Верь в себя. Ты сильнее, чем кажется.",
+                author: "А.А. Милн"
+            },
+            {
+                text: "Мир принадлежит тем, кто его любит.",
+                author: "А. де Сент-Экзюпери"
+            },
+            {
+                text: "Самое прекрасное, что мы можем испытать — это ощущение тайны.",
+                author: "А. Эйнштейн"
+            },
+            {
+                text: "Время лечит. Вера помогает.",
+                author: "Народная мудрость"
+            },
+            {
+                text: "Душа обязана трудиться и день, и ночь.",
+                author: "Н.А. Заболоцкий"
+            },
+            {
+                text: "Не ждите чуда — творите его сами.",
+                author: "Народная мудрость"
+            },
+            {
+                text: "Лучше зажечь свечу, чем жаловаться на темноту.",
+                author: "Китайская пословица"
+            },
+            {
+                text: "Жизнь прекрасна, когда её понимаешь.",
+                author: "М. Горький"
+            },
+            {
+                text: "Самое важное — видеть главное.",
+                author: "А. де Сент-Экзюпери"
+            },
+            {
+                text: "Цель жизни — жить в согласии с природой.",
+                author: "Зенон"
+            },
+            {
+                text: "Иногда нужно забыть, что ты чувствуешь, и вспомнить, чего ты заслуживаешь.",
+                author: "Народная мудрость"
+            },
+            {
+                text: "Храни меня, мой талисман.",
+                author: "А.С. Пушкин"
+            },
+            {
+                text: "Мы рождены, чтоб сказку сделать былью.",
+                author: "Из песни авиаторов"
+            },
+            {
+                text: "Любовь одна, но подделок под неё — тысячи.",
+                author: "Ф. Ларошфуко"
+            },
+            {
+                text: "Доброта — язык, который могут слышать глухие и видеть слепые.",
+                author: "Марк Твен"
+            },
+            {
+                text: "Терпение и труд всё перетрут.",
+                author: "Русская пословица"
+            }
+        ];
+
+        const bookRecommendations = [
+            "«Прислуга» (The Help) — Кэтрин Стокетт",
+            "«Образование» (Educated) — Тара Вестовер",
+            "«Женщина в окне» — А. Дж. Финн",
+            "«Исчезнувшая» (Gone Girl) — Гиллиан Флинн",
+            "«Девушка в поезде» — Пола Хокинс",
+            "«Комната» — Эмма Донохью",
+            "«Маленькие пожары повсюду» — Селеста Инг",
+            "«Где раки поют» — Делия Оуэнс",
+            "«Удивительное путешествие кролика Эдварда» — Кейт ДиКамилло",
+            "«Магия утра» — Хэл Элрод",
+            "«Атомные привычки» — Джеймс Клир",
+            "«Тонкое искусство пофигизма» — Марк Мэнсон",
+            "«Dare to Lead» — Брене Браун",
+            "«Год магического мышления» — Джоан Дидион",
+            "«Ешь, молись, люби» — Элизабет Гилберт",
+            "«Дикая» (Wild) — Шерил Стрэйд",
+            "«Под небом Тосканы» — Фрэнсис Мэйес",
+            "«Жизнь в пути» — Пико Айер",
+            "«Книжный вор» — Маркус Зусак",
+            "«Всё освещено» — Джонатан Сафран Фоер",
+            "«Бесконечная шутка» — Дэвид Фостер Уоллес",
+            "«Гранатовый браслет» — А. И. Куприн",
+            "«Зулейха открывает глаза» — Гузель Яхина",
+            "«Лавр» — Евгений Водолазкин",
+            "«Авиатор» — Евгений Водолазкин",
+            "«Обитель» — Захар Прилепин",
+            "«Мастер и Маргарита» — М. Булгаков",
+            "«Преступление и наказание» — Ф. Достоевский",
+            "«Анна Каренина» — Л. Толстой",
+            "«Маленький принц» — А. де Сент-Экзюпери"
+        ];
+
+        // ============================================
+        // STATE MANAGEMENT
+        // ============================================
+
+        let currentWarmWord = 0;
+        let currentDailyTip = 0;
+        let currentTravelIdea = 0;
+        let currentQuote = 0;
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadWarmWords();
+            loadDailyTip();
+            loadTravelIdea();
+            loadQuote();
+            loadDestinations();
+            loadWorkHistory();
+            loadMyBooks();
+            loadBookRecommendations();
+            loadPhotos();
+        });
+
+        // ============================================
+        // WELCOME SCREEN
+        // ============================================
+
+        function closeWelcome() {
+            document.getElementById('welcomeScreen').classList.add('hidden');
+        }
+
+        // ============================================
+        // NAVIGATION
+        // ============================================
+
+        function switchSection(sectionId, navIndex) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update navigation
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach((item, index) => {
+                if (index === navIndex) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // ============================================
+        // WARM WORDS (TODAY SECTION)
+        // ============================================
+
+        function loadWarmWords() {
+            currentWarmWord = Math.floor(Math.random() * warmWords.length);
+            document.getElementById('warmWordsText').textContent = warmWords[currentWarmWord];
+        }
+
+        function changeWarmWords() {
+            const textElement = document.getElementById('warmWordsText');
+            textElement.style.opacity = '0';
+            
+            setTimeout(() => {
+                currentWarmWord = Math.floor(Math.random() * warmWords.length);
+                textElement.textContent = warmWords[currentWarmWord];
+                textElement.style.opacity = '1';
+            }, 200);
+        }
+
+        // ============================================
+        // WORK/DAILY SECTION
+        // ============================================
+
+        const moodEmojis = ['😢', '😕', '😐', '🙂', '😊'];
+
+        function updateMoodDisplay() {
+            const value = document.getElementById('moodInput').value;
+            document.getElementById('moodDisplay').textContent = moodEmojis[value - 1];
+        }
+
+        function saveWorkEntry() {
+            const mood = document.getElementById('moodInput').value;
+            const difficult = document.getElementById('difficultInput').value;
+            const success = document.getElementById('successInput').value;
+
+            if (!difficult && !success) {
+                alert('Напиши хотя бы что-то! 😊');
+                return;
+            }
+
+            const entry = {
+                date: new Date().toLocaleDateString('ru-RU'),
+                time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
+                mood: mood,
+                difficult: difficult,
+                success: success
+            };
+
+            let history = JSON.parse(localStorage.getItem('workHistory') || '[]');
+            history.unshift(entry);
+            
+            // Keep only last 30 entries
+            if (history.length > 30) {
+                history = history.slice(0, 30);
+            }
+
+            localStorage.setItem('workHistory', JSON.stringify(history));
+
+            // Clear form
+            document.getElementById('moodInput').value = '3';
+            document.getElementById('difficultInput').value = '';
+            document.getElementById('successInput').value = '';
+            updateMoodDisplay();
+
+            loadWorkHistory();
+            alert('Сохранено! 💾');
+        }
+
+        function loadWorkHistory() {
+            const history = JSON.parse(localStorage.getItem('workHistory') || '[]');
+            const container = document.getElementById('workHistory');
+
+            if (history.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary); text-align: center;">Пока ничего нет. Начни записывать! ✨</p>';
+                return;
+            }
+
+            container.innerHTML = history.map((entry, index) => `
+                <div class="list-item">
+                    <div class="list-item-header">
+                        <small>${entry.date} в ${entry.time}</small>
+                        <button class="btn-delete" onclick="deleteWorkEntry(${index})">×</button>
+                    </div>
+                    <div style="font-size: 1.5rem; margin: 0.5rem 0;">${moodEmojis[entry.mood - 1]}</div>
+                    ${entry.difficult ? `<p><strong>Сложное:</strong> ${entry.difficult}</p>` : ''}
+                    ${entry.success ? `<p><strong>Получилось:</strong> ${entry.success}</p>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function deleteWorkEntry(index) {
+            if (!confirm('Удалить эту запись?')) return;
+
+            let history = JSON.parse(localStorage.getItem('workHistory') || '[]');
+            history.splice(index, 1);
+            localStorage.setItem('workHistory', JSON.stringify(history));
+            loadWorkHistory();
+        }
+
+        function loadDailyTip() {
+            currentDailyTip = Math.floor(Math.random() * dailyTips.length);
+            document.getElementById('dailyTip').textContent = dailyTips[currentDailyTip];
+        }
+
+        function changeDailyTip() {
+            const textElement = document.getElementById('dailyTip');
+            textElement.style.opacity = '0';
+            
+            setTimeout(() => {
+                currentDailyTip = Math.floor(Math.random() * dailyTips.length);
+                textElement.textContent = dailyTips[currentDailyTip];
+                textElement.style.opacity = '1';
+            }, 200);
+        }
+
+        // ============================================
+        // TRAVEL SECTION
+        // ============================================
+
+        function addDestination() {
+            const input = document.getElementById('destinationInput');
+            const destination = input.value.trim();
+
+            if (!destination) {
+                alert('Введи название места!');
+                return;
+            }
+
+            let destinations = JSON.parse(localStorage.getItem('destinations') || '[]');
+            destinations.push(destination);
+            localStorage.setItem('destinations', JSON.stringify(destinations));
+
+            input.value = '';
+            loadDestinations();
+        }
+
+        function loadDestinations() {
+            const destinations = JSON.parse(localStorage.getItem('destinations') || '[]');
+            const container = document.getElementById('destinationList');
+
+            if (destinations.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary); text-align: center;">Твой wish-лист пока пуст. Добавь мечты! ✈️</p>';
+                return;
+            }
+
+            container.innerHTML = destinations.map((dest, index) => `
+                <div class="list-item">
+                    <div class="list-item-header">
+                        <span>${dest}</span>
+                        <button class="btn-delete" onclick="deleteDestination(${index})">×</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteDestination(index) {
+            let destinations = JSON.parse(localStorage.getItem('destinations') || '[]');
+            destinations.splice(index, 1);
+            localStorage.setItem('destinations', JSON.stringify(destinations));
+            loadDestinations();
+        }
+
+        function loadTravelIdea() {
+            currentTravelIdea = Math.floor(Math.random() * travelIdeas.length);
+            const idea = travelIdeas[currentTravelIdea];
+            document.getElementById('travelIdeaTitle').textContent = idea.title;
+            document.getElementById('travelIdeaDescription').textContent = idea.description;
+        }
+
+        function changeTravelIdea() {
+            const titleElement = document.getElementById('travelIdeaTitle');
+            const descElement = document.getElementById('travelIdeaDescription');
+            
+            titleElement.style.opacity = '0';
+            descElement.style.opacity = '0';
+            
+            setTimeout(() => {
+                currentTravelIdea = Math.floor(Math.random() * travelIdeas.length);
+                const idea = travelIdeas[currentTravelIdea];
+                titleElement.textContent = idea.title;
+                descElement.textContent = idea.description;
+                titleElement.style.opacity = '1';
+                descElement.style.opacity = '1';
+            }, 200);
+        }
+
+        // ============================================
+        // LITERATURE SECTION
+        // ============================================
+
+        function loadQuote() {
+            currentQuote = Math.floor(Math.random() * quotes.length);
+            const quote = quotes[currentQuote];
+            document.getElementById('quoteText').textContent = `"${quote.text}"`;
+            document.getElementById('quoteAuthor').textContent = `— ${quote.author}`;
+        }
+
+        function changeQuote() {
+            const textElement = document.getElementById('quoteText');
+            const authorElement = document.getElementById('quoteAuthor');
+            
+            textElement.style.opacity = '0';
+            authorElement.style.opacity = '0';
+            
+            setTimeout(() => {
+                currentQuote = Math.floor(Math.random() * quotes.length);
+                const quote = quotes[currentQuote];
+                textElement.textContent = `"${quote.text}"`;
+                authorElement.textContent = `— ${quote.author}`;
+                textElement.style.opacity = '1';
+                authorElement.style.opacity = '1';
+            }, 200);
+        }
+
+        function loadBookRecommendations() {
+            const container = document.getElementById('bookRecommendations');
+            container.innerHTML = '<ul style="line-height: 2; color: var(--text-secondary);">' +
+                bookRecommendations.map(book => `<li>${book}</li>`).join('') +
+                '</ul>';
+        }
+
+        function addBook() {
+            const input = document.getElementById('bookInput');
+            const book = input.value.trim();
+
+            if (!book) {
+                alert('Введи название книги!');
+                return;
+            }
+
+            let books = JSON.parse(localStorage.getItem('myBooks') || '[]');
+            books.push(book);
+            localStorage.setItem('myBooks', JSON.stringify(books));
+
+            input.value = '';
+            loadMyBooks();
+        }
+
+        function loadMyBooks() {
+            const books = JSON.parse(localStorage.getItem('myBooks') || '[]');
+            const container = document.getElementById('myBookList');
+
+            if (books.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary); text-align: center;">Список пуст. Добавь книги! 📚</p>';
+                return;
+            }
+
+            container.innerHTML = books.map((book, index) => `
+                <div class="list-item">
+                    <div class="list-item-header">
+                        <span>${book}</span>
+                        <button class="btn-delete" onclick="deleteBook(${index})">×</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteBook(index) {
+            let books = JSON.parse(localStorage.getItem('myBooks') || '[]');
+            books.splice(index, 1);
+            localStorage.setItem('myBooks', JSON.stringify(books));
+            loadMyBooks();
+        }
+
+        // ============================================
+        // PHOTOS SECTION (IndexedDB)
+        // ============================================
+
+        let db;
+
+        // Initialize IndexedDB
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open('PhotoAlbum', 1);
+
+                request.onerror = () => reject(request.error);
+                request.onsuccess = () => {
+                    db = request.result;
+                    resolve(db);
+                };
+
+                request.onupgradeneeded = (event) => {
+                    db = event.target.result;
+                    if (!db.objectStoreNames.contains('photos')) {
+                        const objectStore = db.createObjectStore('photos', { keyPath: 'id', autoIncrement: true });
+                        objectStore.createIndex('timestamp', 'timestamp', { unique: false });
+                    }
+                };
+            });
+        }
+
+        async function handlePhotoUpload(event) {
+            const files = event.target.files;
+            if (files.length === 0) return;
+
+            if (!db) await initDB();
+
+            for (let file of files) {
+                if (!file.type.startsWith('image/')) continue;
+
+                const reader = new FileReader();
+                reader.onload = async (e) => {
+                    const photo = {
+                        data: e.target.result,
+                        timestamp: new Date().toISOString(),
+                        caption: ''
+                    };
+
+                    const transaction = db.transaction(['photos'], 'readwrite');
+                    const objectStore = transaction.objectStore('photos');
+                    objectStore.add(photo);
+
+                    transaction.oncomplete = () => {
+                        loadPhotos();
+                    };
+                };
+                reader.readAsDataURL(file);
+            }
+
+            event.target.value = ''; // Reset input
+        }
+
+        async function loadPhotos() {
+            if (!db) await initDB();
+
+            const transaction = db.transaction(['photos'], 'readonly');
+            const objectStore = transaction.objectStore('photos');
+            const request = objectStore.getAll();
+
+            request.onsuccess = () => {
+                const photos = request.result;
+                const container = document.getElementById('photoGrid');
+
+                if (photos.length === 0) {
+                    container.innerHTML = '<p style="color: var(--text-secondary); text-align: center; grid-column: 1/-1;">Пока нет фото. Добавь первое! 📸</p>';
+                    return;
+                }
+
+                container.innerHTML = photos.map(photo => `
+                    <div class="photo-item" onclick="viewPhoto(${photo.id})">
+                        <img src="${photo.data}" alt="Photo">
+                        <button class="photo-delete" onclick="event.stopPropagation(); deletePhoto(${photo.id})">×</button>
+                    </div>
+                `).join('');
+            };
+        }
+
+        async function deletePhoto(id) {
+            if (!confirm('Удалить это фото?')) return;
+
+            const transaction = db.transaction(['photos'], 'readwrite');
+            const objectStore = transaction.objectStore('photos');
+            objectStore.delete(id);
+
+            transaction.oncomplete = () => {
+                loadPhotos();
+            };
+        }
+
+        async function viewPhoto(id) {
+            const transaction = db.transaction(['photos'], 'readonly');
+            const objectStore = transaction.objectStore('photos');
+            const request = objectStore.get(id);
+
+            request.onsuccess = () => {
+                const photo = request.result;
+                document.getElementById('photoViewerImg').src = photo.data;
+                document.getElementById('photoViewerCaption').textContent = photo.caption || '';
+                document.getElementById('photoViewer').classList.add('active');
+            };
+        }
+
+        function closePhotoViewer() {
+            document.getElementById('photoViewer').classList.remove('active');
+        }
+
+        // ============================================
+        // WHATSAPP SHARING
+        // ============================================
+
+        function shareToWhatsApp(type) {
+            let text = '';
+
+            switch(type) {
+                case 'warmWords':
+                    text = warmWords[currentWarmWord];
+                    break;
+                case 'wishlist':
+                    const destinations = JSON.parse(localStorage.getItem('destinations') || '[]');
+                    if (destinations.length === 0) {
+                        alert('Wish-лист пуст!');
+                        return;
+                    }
+                    text = 'Мой wish-лист путешествий:\n\n' + destinations.map((d, i) => `${i+1}. ${d}`).join('\n');
+                    break;
+                case 'quote':
+                    const quote = quotes[currentQuote];
+                    text = `"${quote.text}"\n\n— ${quote.author}`;
+                    break;
+            }
+
+            const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+
+        // Initialize mood display
+        updateMoodDisplay();
+    </script>
+
+</body>
+</html>
+
+<!--
+================================================================================
+DEPLOYMENT GUIDE (GitHub Pages)
+================================================================================
+
+STEP 1: Create GitHub Repository
+---------------------------------
+1. Go to https://github.com and log in
+2. Click "+" (top right) → "New repository"
+3. Name: "maria-valentine" (or any name you like)
+4. Set to "Public"
+5. Click "Create repository"
+
+STEP 2: Upload the File
+------------------------
+1. In your new repository, click "Add file" → "Upload files"
+2. Drag this index.html file into the upload area
+3. Click "Commit changes"
+
+STEP 3: Enable GitHub Pages
+----------------------------
+1. In your repository, click "Settings"
+2. Scroll to "Pages" (left sidebar)
+3. Under "Source", select "main" branch
+4. Click "Save"
+5. Wait 1-2 minutes
+
+STEP 4: Get Your Link
+----------------------
+1. Refresh the Pages settings page
+2. You'll see: "Your site is published at https://YOUR-USERNAME.github.io/maria-valentine/"
+3. Copy this URL
+
+STEP 5: Send via WhatsApp
+--------------------------
+1. Open WhatsApp
+2. Open chat with Maria
+3. Paste the link
+4. Send! 💐
+
+ALTERNATIVE: Netlify Drop (Even Faster!)
+-----------------------------------------
+1. Go to https://app.netlify.com/drop
+2. Drag index.html onto the page
+3. Get instant link (e.g., https://random-name-123.netlify.app)
+4. Send to Maria!
+
+================================================================================
+PRIVACY & PHOTO GUIDE FOR MARIA
+================================================================================
+
+How to Add Photos:
+------------------
+1. Open the "Фото" (Photos) tab
+2. Click "Добавить фото"
+3. Select photos from your phone
+4. They are stored ONLY on your phone (in browser storage)
+5. Nobody else can see them, even if they have the link
+
+Your Data Privacy:
+------------------
+- All data (journal entries, wish-lists, photos) stays on YOUR device
+- Nothing is sent to any server
+- Even the person who created this app cannot see your data
+- To clear all data: browser settings → Clear site data
+
+Technical Note:
+---------------
+- Works offline after first load
+- Best on mobile browsers (Chrome, Safari)
+- Photos stored in IndexedDB (local browser database)
+
+================================================================================
+-->
